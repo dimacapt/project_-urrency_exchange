@@ -11,5 +11,10 @@ CREATE TABLE сurrency_exchange.orders(
     create_datetime timestamp,
     update_datetime timestamp
 ); 
+ALTER TABLE orders 
+ADD CHECK (order_type IN ('buy', 'sell'))
+
+ALTER TABLE orders 
+ADD CHECK (order_status IN ('open', 'closed', 'canceled'))
 
 

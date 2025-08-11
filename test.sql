@@ -16,3 +16,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp"
 update wallets 
 SET balance = balance + amount
 WHERE user_id = 1
+
+
+ALTER TABLE orders 
+ADD CHECK (order_type IN ('buy', 'sell'))
